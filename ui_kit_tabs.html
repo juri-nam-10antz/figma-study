@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI_kit ページの中身</title>
+<style>
+  @font-face { font-family: 'Kosugi Maru'; src: url(assets/KosugiMaru-Regular.ttf); }
+  @font-face { font-family: 'LINE Seed Latin'; src: url(assets/LINESeedJP-Regular.ttf); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
+  :root {
+    --pink: #dd6ea1; --pink-light: rgba(221,110,161,.12); --pink-border: rgba(221,110,161,.3);
+    --text: #5f5466; --title: rgba(0,0,0,.88); --muted: #67676e; --line: #e6e6e6; --grey: #f4f4f6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'LINE Seed Latin','Kosugi Maru','Hiragino Sans','Noto Sans JP',sans-serif; color: var(--text); background: var(--grey); min-height: 100vh; }
+  header { background: #fff; border-bottom: 1px solid #f0f0f0; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: flex; align-items: center; gap: 16px; padding: 0 24px; height: 64px; }
+  header img { height: 44px; }
+  header h1 { font-size: 20px; font-weight: 700; color: var(--title); }
+  header .sub { margin-left: auto; font-size: 14px; color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 8px; }
+  [role=tab] { font: inherit; font-size: 16px; color: var(--title); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+  [role=tab]:hover { border-color: var(--pink-border); }
+  [role=tab][aria-selected=true] { background: var(--pink-light); border-color: var(--pink-border); }
+  [role=tab]:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  [role=tabpanel] { margin-top: 20px; display: none; flex-direction: column; align-items: center; gap: 16px; }
+  [role=tabpanel].on { display: flex; }
+  .shot { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; justify-content: center; }
+  .shot img { max-width: 100%; height: auto; display: block; }
+  .cap { font-size: 16px; color: var(--muted); text-align: center; }
+  .hint { margin-top: 24px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/10ANTZ_logo.jpg" alt="10ANTZ">
+  <h1>UI_kit ページの中身</h1>
+  <p class="sub">Figma勉強会</p>
+</header>
+<main>
+  <div role="tablist" aria-label="UI_kit のフレーム"></div>
+  <div id="panels"></div>
+  <p class="hint">タブをクリック、または ← → キーで切り替えられます</p>
+</main>
+<script>
+  var TABS = [
+    { id: 'btn',           img: 'assets/btn.png',      alt: 'UI_kit btn',           cap: 'btn：ガチャボタン、ページャー、マイページのアイコンボタンなど' },
+    { id: 'header_footer', img: 'assets/kb_hf.png',    alt: 'UI_kit header_footer', cap: 'header_footer：画面上部のヘッダー（レベル・スタミナ・コイン）と、下部のフッターメニュー' },
+    { id: 'icon_footer',   img: 'assets/kb_if.png',    alt: 'UI_kit icon_footer',   cap: 'icon_footer：フッターメニュー用のアイコン（BACK・更新・マイページ・ガチャ・メンバー・メニュー）' },
+    { id: 'tab',           img: 'assets/kb_tab.png',   alt: 'UI_kit tab',           cap: 'tab / sub_tab：ガチャの種類タブ、サブタブ、BOXタブ（「今ここ！」付き）' },
+    { id: 'icon',          img: 'assets/kb_icon.png',  alt: 'UI_kit icon',          cap: 'icon：星アイコン、ドット、フッター用アイコン（ON / OFF）' },
+    { id: 'panel',         img: 'assets/kb_panel.png', alt: 'UI_kit panel',         cap: 'panel：見出しバー、注意書き、期間、チケット表示、吹き出しなどのパネル部品' },
+    { id: 'list',          img: 'assets/kb_list.png',  alt: 'UI_kit list',          cap: 'list：リスト行（ON / OFF）とガチャバナー' },
+    { id: 'gacha_txt',     img: 'assets/kb_txt.png',   alt: 'UI_kit gacha_txt',     cap: 'gacha_txt：ガチャの演出テキスト（強調用の文字デザイン）' }
+  ];
+  var list = document.querySelector('[role=tablist]');
+  var panels = document.getElementById('panels');
+  TABS.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.setAttribute('role', 'tab'); b.id = 'tab-' + t.id; b.textContent = t.id;
+    b.setAttribute('aria-controls', 'panel-' + t.id);
+    b.addEventListener('click', function () { select(i, true); });
+    list.appendChild(b);
+    var p = document.createElement('div');
+    p.setAttribute('role', 'tabpanel'); p.id = 'panel-' + t.id; p.setAttribute('aria-labelledby', b.id);
+    p.innerHTML = '<div class="shot"><img src="' + t.img + '" alt="' + t.alt + '"></div><p class="cap">' + t.cap + '</p>';
+    panels.appendChild(p);
+  });
+  var current = 0;
+  function select(i, focus) {
+    current = (i + TABS.length) % TABS.length;
+    var tabs = list.querySelectorAll('[role=tab]'), ps = panels.children;
+    for (var k = 0; k < TABS.length; k++) {
+      tabs[k].setAttribute('aria-selected', k === current ? 'true' : 'false');
+      tabs[k].tabIndex = k === current ? 0 : -1;
+      ps[k].classList.toggle('on', k === current);
+    }
+    if (focus) tabs[current].focus();
+    try { history.replaceState(null, '', '#' + TABS[current].id); } catch (e) {}
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { select(current + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { select(current - 1, true); e.preventDefault(); }
+  });
+  var start = TABS.findIndex(function (t) { return '#' + t.id === location.hash; });
+  select(start < 0 ? 0 : start, false);
+</script>
+</body>
+</html>

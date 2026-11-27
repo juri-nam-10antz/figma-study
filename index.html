@@ -1,0 +1,391 @@
+<!doctype html><meta charset=utf-8><style>*{margin:0}body{font:32px/1.2 sans-serif}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative}aside{display:none!important}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}@font-face{font-family:'Kosugi Maru';src:url(assets/KosugiMaru-Regular.ttf)}@font-face{font-family:'LINE Seed JP';src:url(assets/LINESeedJP-Regular.ttf)}@page{size:1920px 1080px;margin:0}section{page-break-after:always;break-after:page}</style><style>/* 社内デザイン規則（skills/design_rule）をスライド用に2倍スケールで適用
+   色: ピンク #dd6ea1（優先度1）/ ブルー #4d7de7（優先度2）
+   文字: 本文 #5f5466 / 見出し rgba(0,0,0,.88) / カードタイトル #67676e
+   区切り: 影より線（#e6e6e6）/ ヘッダーは白＋境界線＋弱い影
+   フォント: 和文＝Kosugi Maru（丸ゴシック）/ 英数字＝LINE Seed JP（unicode-range で Latin のみ） */
+:root {
+  --pink: #dd6ea1;
+  --pink-hover: #d45483;
+  --pink-light: rgba(221, 110, 161, 0.12);
+  --pink-border: rgba(221, 110, 161, 0.3);
+  --blue: #4d7de7;
+  --blue-light: rgba(77, 125, 231, 0.1);
+  --text: #5f5466;
+  --title: rgba(0, 0, 0, 0.88);
+  --muted: #67676e;
+  --line: #e6e6e6;
+  --grey: #f4f4f6;
+  --tag-gray: #7c818b;
+}
+
+@font-face {
+  font-family: 'LINE Seed Latin';
+  src: url(assets/LINESeedJP-Regular.ttf);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212;
+}
+
+body {
+  font-family: 'LINE Seed Latin', 'Kosugi Maru', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+}
+
+section {
+  padding: 0;
+  background: var(--grey);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー：ホワイト・左端に会社ロゴ→タイトル */
+.hd {
+  height: 120px;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 48px 0 40px;
+}
+.hd img { width: 114px; height: 88px; object-fit: contain; }
+.hd h2 { font-size: 40px; font-weight: 700; color: var(--title); line-height: 1.2; }
+.hd .sub { margin-left: auto; font-size: 28px; color: var(--muted); }
+
+/* 本文エリア（外郭余白 48px） */
+.bd {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* カード：白＋1px ライン＋角丸（影なし） */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.card.sm { padding: 24px; }
+.card h3 { font-size: 36px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.card .desc { font-size: 28px; color: var(--text); line-height: 1.5; }
+.card.sm h3 { font-size: 28px; }
+.card.sm .desc { font-size: 24px; }
+
+/* ピル（BEFORE=グレー / AFTER・QUIZ=ピンク / 補助=ブルー） */
+.pill {
+  align-self: flex-start;
+  padding: 6px 24px;
+  border-radius: 9999px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+.pill.gray { background: var(--tag-gray); }
+.pill.pink { background: var(--pink); }
+.pill.blue { background: var(--blue); }
+.pill.line { background: #ffffff; color: var(--muted); border: 1px solid var(--line); }
+
+/* 番号マーカー */
+.num {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 44px;
+}
+.ch { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+/* 画像へのピン */
+.host { position: relative; }
+.host img {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  object-fit: cover;
+  background: #ffffff;
+}
+.pin {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 46px;
+}
+
+/* 事例の解説スライド */
+.col { display: flex; flex-direction: column; gap: 12px; }
+.imgs { display: flex; justify-content: center; gap: 64px; }
+.cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+
+/* クイズスライド */
+.quiz { flex-direction: row; gap: 48px; align-items: flex-start; }
+.quiz .q { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.quiz .big { font-size: 52px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.quiz .time { font-size: 36px; color: var(--text); }
+.quiz .hint-t { font-size: 28px; font-weight: 700; color: var(--muted); }
+.quiz ul { font-size: 30px; color: var(--text); line-height: 1.7; }
+.caption { font-size: 28px; color: var(--muted); }
+
+/* 進め方 */
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 32px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
+.row .time { width: 240px; flex: none; text-align: center; font-size: 32px; }
+.row h3 { font-size: 40px; font-weight: 700; color: var(--title); width: 560px; flex: none; }
+.row .desc { font-size: 32px; color: var(--text); }
+
+/* チェック観点 */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; }
+.grid6 .card { display: flex; flex-direction: column; gap: 20px; padding: 40px; }
+.grid6 .card h3 { font-size: 46px; }
+.grid6 .card .desc { font-size: 36px; line-height: 1.6; }
+.grid6 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.grid6 .ch { gap: 16px; }
+
+/* 表紙 */
+.cover .bd { background: #ffffff; justify-content: center; gap: 32px; padding: 48px 128px; }
+.cover h1 { font-size: 128px; font-weight: 700; color: var(--title); line-height: 1.15; }
+.cover .lead { font-size: 56px; color: var(--muted); }
+.cover .who { font-size: 32px; color: var(--text); }
+
+/* まとめ */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards3 .card { padding: 40px; }
+.cards3 .card h3 { font-size: 44px; }
+.cards3 .card .desc { font-size: 34px; line-height: 1.6; }
+.cards3 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.cards3 .ch { gap: 16px; margin-bottom: 16px; }
+.next { border: 2px solid var(--pink-border); background: var(--pink-light); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.next { padding: 40px; gap: 16px; }
+.next h3 { font-size: 52px; font-weight: 700; color: var(--title); }
+.next ul { font-size: 36px; color: var(--text); line-height: 1.7; }
+
+/* 実習スライド */
+.quiz ul b { color: var(--pink-hover); }
+.row .time.pill { width: 240px; flex: none; text-align: center; align-self: center; padding: 8px 0; color: #ffffff; font-size: 32px; }
+.row .time.pill.blue { background: var(--blue); }
+.practice { gap: 24px; padding: 40px; }
+.practice .big { font-size: 64px; }
+.practice .hint-t { font-size: 32px; }
+.practice ul { font-size: 32px; line-height: 1.6; }
+
+/* 縦方向の中央配置 */
+.quiz { align-items: center; }
+.bd.mid { justify-content: center; }
+
+/* Figma勉強会用 */
+.cols { display: flex; gap: 48px; align-items: center; flex: 1; }
+.cols .grow { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cards4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cards4 .card h3, .stack .card h3 { font-size: 36px; }
+.cards4 .card .desc, .stack .card .desc { font-size: 28px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.shot { box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: #ffffff; overflow: hidden; }
+.shot img { display: block; }
+.cap { font-size: 28px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 24px; font-size: 30px; color: var(--title); }
+.chip.pk { border-color: var(--pink-border); background: var(--pink-light); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.steps .card { padding: 28px; }
+.steps h3 { font-size: 34px; }
+.steps .desc { font-size: 28px; line-height: 1.5; }
+.steps .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; margin-bottom: 16px; }
+.code { font-size: 28px; font-weight: 700; color: var(--pink-hover); }
+.sw { display: flex; gap: 20px; }
+.sw div { flex: 1; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 20px 12px; text-align: center; }
+.sw i { display: block; width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px; border: 1px solid var(--line); }
+.sw b { display: block; font-size: 26px; color: var(--title); }
+.sw span { font-size: 24px; color: var(--muted); }
+.tree { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; font-size: 30px; color: var(--title); line-height: 1.5; }
+.tree .l { padding-left: 40px; border-left: 3px solid var(--line); margin-left: 12px; }
+.tree .root { font-weight: 700; font-size: 34px; }
+.tree .inst { color: var(--blue); font-weight: 700; }
+.tree .own { color: var(--pink-hover); font-weight: 700; }
+.tree .sm { font-size: 26px; color: var(--muted); }
+.legend { display: flex; gap: 32px; font-size: 28px; color: var(--muted); }
+.legend b.i { color: var(--blue); }
+.legend b.o { color: var(--pink-hover); }
+table.tb { width: 100%; font-size: 28px; color: var(--text); }
+.bd { justify-content: center; }
+.steps h3 { margin-bottom: 12px; }
+.rows .row .desc { flex: 1; }
+.types .row h3 { width: 280px; font-size: 40px; }
+.types .row .time { width: 200px; }
+.types .row .desc { font-size: 28px; }
+
+.host .b { position: absolute; box-sizing: border-box; border: 3px solid var(--pink); background: rgba(221, 110, 161, 0.18); }
+.host .bp { position: absolute; box-sizing: border-box; border: 3px dashed var(--blue); background: rgba(77, 125, 231, 0.08); }
+.lg { display: flex; align-items: center; gap: 20px; }
+.lg .num { width: 44px; height: 44px; line-height: 44px; font-size: 26px; flex: none; }
+.lg h3 { font-size: 30px; width: 230px; flex: none; color: var(--title); }
+.lg .desc { font-size: 28px; color: var(--text); }
+
+.mid2 { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+
+.steps.s4 { grid-template-columns: repeat(4, 1fr); }
+.steps.s4 h3 { font-size: 38px; }
+.steps.s4 .desc { font-size: 30px; }
+
+.stage { position: relative; width: 1824px; height: 864px; }
+.tabrow { position: absolute; left: 0; top: 0; width: 1824px; height: 88px; background: #f4f4f6; }
+.imgblk { position: absolute; left: 0; top: 104px; width: 1824px; height: 760px; background: #f4f4f6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.tabrow { align-items: flex-start; }
+
+.imgblk { gap: 16px; }
+.memo { font-size: 28px; color: #d45483; border: 2px dashed rgba(221, 110, 161, 0.5); border-radius: 12px; padding: 8px 24px; background: #ffffff; }
+.agenda .row .time { width: 96px; padding: 6px 0; text-align: center; }
+
+.lead2 { font-size: 44px; font-weight: 700; color: var(--title); border-left: 8px solid var(--pink); padding-left: 24px; }
+
+.cards6 .card { display: flex; flex-direction: column; gap: 8px; }
+.cards6 .card h3 { font-size: 38px; }
+.cards6 .card .desc { font-size: 32px; }
+
+.hd .fl { margin-left: auto; font-size: 28px; font-weight: 700; color: var(--blue); text-decoration: underline; }
+.hasl .hd .sub { margin-left: 32px; }
+.agenda .row { gap: 20px; }
+.agenda .row h3 { width: 400px; flex: none; }
+.agenda .row .desc { margin-left: 0; }
+
+.chip { font: inherit; cursor: pointer; }
+.chip:hover { border-color: var(--pink-border); }
+#kitbody .panels { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#kitbody .pnl { display: none; flex-direction: column; align-items: center; gap: 24px; }
+#kitbody .pnl.on { display: flex; }
+</style><body><section id="cover" class="cover" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>デザイン勉強会</h2></div>
+<div class="bd">
+<p class="pill pink">Figma 勉強会</p>
+<h1>UI_kit と Asset</h1>
+<p class="lead">パーツを作って、呼び出して、画面を組む</p>
+</div>
+<aside>UI_Style ファイルと gacha ファイルを例に、パーツを共通化する考え方と Figma の Asset 機能を紹介します。</aside>
+</section>
+<section id="agenda" class="agenda" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>今日の内容</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="rows">
+<div class="row"><p class="pill pink time">01</p><h3>UI_kit を使う理由</h3><p class="desc">みんなで共有しながら、ファイルを管理しやすくするため</p></div>
+<div class="row"><p class="pill pink time">02</p><h3>UI_Style の構成</h3><p class="desc">画面の構成、UI_kit の中身、文字と色</p></div>
+<div class="row"><p class="pill pink time">03</p><h3>Asset 機能とは</h3><p class="desc">コンポーネントとインスタンスの関係</p></div>
+<div class="row"><p class="pill pink time">04</p><h3>パーツの呼び出し方</h3><p class="desc">Assets タブからキャンバスに置くまで</p></div>
+<div class="row"><p class="pill pink time">05</p><h3>実習：画面の作り方</h3><p class="desc">スタートをコピーして、パーツを置く</p></div>
+</div></div>
+<aside>5つのテーマで進めます。01が「考え方」、02は「ファイルの中身」、03と04が「操作」、05が実習です。</aside>
+</section>
+<section id="why1" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>UI_kit を使う理由</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><p class="lead2">みんなで共有しながら、ファイルを管理しやすくするため</p><div class="cards3 cards6">
+<div class="card"><div class="ch"><p class="num">1</p><h3>見た目をそろえる</h3></div><p class="desc">同じパーツを、どの画面でも使う</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>一度で直す</h3></div><p class="desc">元を直せば、全画面に反映される</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>早く組める</h3></div><p class="desc">作らずに、呼び出して並べるだけ</p></div>
+<div class="card"><div class="ch"><p class="num">4</p><h3>開発と名前をそろえる</h3></div><p class="desc">パーツ名をコードと合わせ、<br>伝えやすくする</p></div>
+<div class="card"><div class="ch"><p class="num">5</p><h3>新メンバーがすぐ使える</h3></div><p class="desc">ファイルを見れば、<br>ルールがわかる</p></div>
+<div class="card"><div class="ch"><p class="num">6</p><h3>チームで共有する</h3></div><p class="desc">ライブラリとして、<br>別の画面・別のチームでも使う</p></div>
+</div></div>
+<aside>みんなで共有するファイルを、管理しやすくするための6つの理由です。1と2は、このファイルでも目的にしていることです。</aside>
+</section>
+<section id="why2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>UI_kit で解決したこと</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>見た目をそろえる</h3></div><p class="desc">同じパーツは、<br>どの画面でも同じ見た目になる</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>一度で直す</h3></div><p class="desc">元のパーツを直すと、<br>使っている全画面に反映される</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>早く組める</h3></div><p class="desc">作らずに、呼び出して<br>並べるだけで画面ができる</p></div>
+</div>
+<div class="next"><p class="pill pink">実例</p><h3>gacha ファイルの 6 種類の画面で、同じパーツを共通利用</h3>
+<ul><li>header・footer・title・btn_back は、全タイプの画面に置いてある</li><li>タイプごとに違うのは、中身（contents）だけ</li></ul></div></div>
+<aside>「6種類」は gacha ファイルの ui ページにあるセクション（ticket / select / chip / live / shuffle / kakusei）の数です。</aside>
+</section>
+<section id="kit" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>画面の構成の例</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="cols">
+<div class="host" style="width:462px;height:822px"><img src="assets/template.png" alt="page の template_1" style="width:462px;height:822px;object-fit:contain"><div class="bp" style="left:4px;top:161px;width:455px;height:575px"></div><div class="b" style="left:0px;top:0px;width:462px;height:65px"></div><div class="b" style="left:19px;top:74px;width:422px;height:26px"></div><div class="b" style="left:13px;top:109px;width:436px;height:52px"></div><div class="b" style="left:82px;top:187px;width:297px;height:23px"></div><div class="b" style="left:7px;top:393px;width:446px;height:68px"></div><div class="b" style="left:21px;top:657px;width:418px;height:51px"></div><div class="b" style="left:0px;top:735px;width:462px;height:86px"></div><p class="pin" style="left:436px;top:6px">1</p><p class="pin" style="left:436px;top:61px">2</p><p class="pin" style="left:436px;top:109px">3</p><p class="pin" style="left:436px;top:173px">4</p><p class="pin" style="left:436px;top:401px">5</p><p class="pin" style="left:436px;top:521px">6</p><p class="pin" style="left:436px;top:657px">7</p><p class="pin" style="left:436px;top:752px">8</p></div>
+<div class="grow">
+<p class="cap">page / template_1：コンテンツ領域のパーツ配置</p>
+<div class="stack" style="gap:10px"><div class="lg"><p class="num">1</p><h3>header</h3><p class="desc">レベル・スタミナ・コイン（全画面共通）</p></div><div class="lg"><p class="num">2</p><h3>title</h3><p class="desc">画面名のバー</p></div><div class="lg"><p class="num">3</p><h3>tab_gacha</h3><p class="desc">ガチャの種類タブ</p></div><div class="lg"><p class="num">4</p><h3>period</h3><p class="desc">開催期間</p></div><div class="lg"><p class="num">5</p><h3>swipe_arrow</h3><p class="desc">左右にスワイプするバナー切替</p></div><div class="lg"><p class="num">6</p><h3>base_panel</h3><p class="desc">コンテンツ（中身）が入る台</p></div><div class="lg"><p class="num">7</p><h3>sub_tab</h3><p class="desc">サブタブ</p></div><div class="lg"><p class="num">8</p><h3>footer</h3><p class="desc">BACK・更新・下メニュー（全画面共通）</p></div></div>
+</div></div></div>
+<aside>page ページのテンプレートです。元のテンプレートでは contents（4〜7）が非表示で空いています。ここにタブ・期間・バナー切替・サブタブ・台パネルが入ります。位置は gacha_top の画面のレイヤー座標から作図しています。</aside>
+</section>
+<section id="kitbody" class="hasl"><div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>UI_kit ページの中身</h2><a class="fl" target="_blank" rel="noopener noreferrer" href="https://www.figma.com/design/ukwG0Jba25F0HDmhitGxvh/UI_Style?node-id=367-921&amp;sublayer-id=I367-921%3B312-154&amp;t=r32LT2gzBVLAQxS9-1">Figma で開く ↗</a><p class="sub">Figma勉強会</p></div>
+<div class="bd" style="justify-content:flex-start"><div class="chips" id="kbtabs"><button type="button" class="chip pk" data-tab="btn">btn</button><button type="button" class="chip" data-tab="header_footer">header_footer</button><button type="button" class="chip" data-tab="icon_footer">icon_footer</button><button type="button" class="chip" data-tab="tab">tab</button><button type="button" class="chip" data-tab="icon">icon</button><button type="button" class="chip" data-tab="panel">panel</button><button type="button" class="chip" data-tab="list">list</button><button type="button" class="chip" data-tab="gacha_txt">gacha_txt</button></div><div class="panels"><div class="pnl on" data-tab="btn"><div class="shot" style="padding:24px"><img src="assets/btn.png" alt="UI_kit btn" style="width:1100px;height:267px;object-fit:contain"></div><p class="cap" style="text-align:center">btn：ガチャボタン、ページャー、マイページのアイコンボタンなど</p></div><div class="pnl" data-tab="header_footer"><div class="shot" style="padding:24px"><img src="assets/kb_hf.png" alt="UI_kit header_footer" style="width:1700px;height:200px;object-fit:contain"></div><p class="cap" style="text-align:center">header_footer：画面上部のヘッダー（レベル・スタミナ・コイン）と、下部のフッターメニュー</p></div><div class="pnl" data-tab="icon_footer"><div class="shot" style="padding:24px"><img src="assets/kb_if.png" alt="UI_kit icon_footer" style="width:748px;height:100px;object-fit:contain"></div><p class="cap" style="text-align:center">icon_footer：フッターメニュー用のアイコン（BACK・更新・マイページ・ガチャ・メンバー・メニュー）</p></div><div class="pnl" data-tab="tab"><div class="shot" style="padding:24px"><img src="assets/kb_tab.png" alt="UI_kit tab" style="width:1700px;height:454px;object-fit:contain"></div><p class="cap" style="text-align:center">tab / sub_tab：ガチャの種類タブ、サブタブ、BOXタブ（「今ここ！」付き）</p></div><div class="pnl" data-tab="icon"><div class="shot" style="padding:24px"><img src="assets/kb_icon.png" alt="UI_kit icon" style="width:1000px;height:568px;object-fit:contain"></div><p class="cap" style="text-align:center">icon：星アイコン、ドット、フッター用アイコン（ON / OFF）</p></div><div class="pnl" data-tab="panel"><div class="shot" style="padding:24px"><img src="assets/kb_panel.png" alt="UI_kit panel" style="width:800px;height:579px;object-fit:contain"></div><p class="cap" style="text-align:center">panel：見出しバー、注意書き、期間、チケット表示、吹き出しなどのパネル部品</p></div><div class="pnl" data-tab="list"><div class="shot" style="padding:24px"><img src="assets/kb_list.png" alt="UI_kit list" style="width:800px;height:592px;object-fit:contain"></div><p class="cap" style="text-align:center">list：リスト行（ON / OFF）とガチャバナー</p></div><div class="pnl" data-tab="gacha_txt"><div class="shot" style="padding:24px"><img src="assets/kb_txt.png" alt="UI_kit gacha_txt" style="width:700px;height:605px;object-fit:contain"></div><p class="cap" style="text-align:center">gacha_txt：ガチャの演出テキスト（強調用の文字デザイン）</p></div></div></div></section>
+<section id="txt" class="hasl" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>txt_style：文字と色のルール</h2><a class="fl" target="_blank" rel="noopener noreferrer" href="https://www.figma.com/design/ukwG0Jba25F0HDmhitGxvh/UI_Style?node-id=358-33&amp;t=r32LT2gzBVLAQxS9-1">Figma で開く ↗</a><p class="sub">Figma勉強会</p></div>
+<div class="bd">
+<div class="cards3" style="grid-template-columns:repeat(3,1fr)">
+<div class="card sm"><h3>Zen Kaku Gothic New</h3><p class="desc">Medium（メイン）／ Bold</p></div>
+<div class="card sm"><h3>Rounded Mplus 1c</h3><p class="desc">Bold</p></div>
+<div class="card sm"><h3>サイズ（pt）</h3><p class="desc">22 / 24 / 28 / 30<br>36 / 40 / 48 / 52</p></div>
+</div>
+<p class="cap">文字色：7色に固定</p>
+<div class="sw"><div><i style="background:#4B4B60"></i><b>default</b><span>#4B4B60</span></div><div><i style="background:#FFFFFF"></i><b>white</b><span>#FFFFFF</span></div><div><i style="background:#FEFF83"></i><b>yellow</b><span>#FEFF83</span></div><div><i style="background:#FB2F77"></i><b>pink</b><span>#FB2F77</span></div><div><i style="background:#02C1A4"></i><b>green</b><span>#02C1A4</span></div><div><i style="background:#1E6FD0"></i><b>blue</b><span>#1E6FD0</span></div><div><i style="background:#FF5A5A"></i><b>red</b><span>#FF5A5A</span></div></div>
+<p class="cap">よく使う文字の見た目は、テキストスタイルとして登録（btn_green_26 / yellow_32 / ticket_label など）</p>
+</div>
+<aside>フォントは3種類、サイズは8段階、色は7色に絞っています。決まった選択肢から選ぶだけにすると、迷わず、ずれません。</aside>
+</section>
+<section id="asset1" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>Asset 機能とは</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>コンポーネント</h3></div><p class="desc">元になる「親」のパーツ。<br>UI_kit に置いてあるもの</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>インスタンス</h3></div><p class="desc">親のコピー。<br>画面に置いたものは、<br>親とつながっている</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>バリアント</h3></div><p class="desc">状態違いを1つにまとめたもの。<br>例：left_1 / disable=true</p></div>
+</div>
+<div class="next"><p class="pill pink">ポイント</p><h3>親を直すと、すべてのインスタンスが更新される</h3>
+<ul><li>作る：パーツを選んで「コンポーネントを作成」（Ctrl/Cmd + Option + K）</li><li>並ぶ：作ったパーツは、左サイドバーの Assets パネルに一覧で出る</li></ul></div></div>
+<aside>ショートカットは Mac の場合です。環境で違うときは、メニューの Create component から実行できます。UI_kit では btn_green_2 や header などが、コンポーネントとして作ってあります。</aside>
+</section>
+<section id="asset2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>Asset パーツの呼び出し方</h2><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="steps">
+<div class="card"><p class="num">1</p><h3>Assets を開く</h3><p class="desc">左サイドバーの<br>Assets タブを<br>クリック</p></div>
+<div class="card"><p class="num">2</p><h3>ライブラリを ON</h3><p class="desc">本のアイコンから<br>UI_Style を<br>有効にする</p></div>
+<div class="card"><p class="num">3</p><h3>探す</h3><p class="desc">検索欄に名前を入力<br>（btn_green_2、<br>header など）</p></div>
+<div class="card"><p class="num">4</p><h3>置く</h3><p class="desc">キャンバスへ<br>ドラッグすると<br>インスタンスに</p></div>
+<div class="card"><p class="num">5</p><h3>調整する</h3><p class="desc">右パネルで、<br>バリアント切替・<br>文字変更・差し替え</p></div>
+</div>
+<div class="cards3" style="grid-template-columns:repeat(2,1fr)">
+<div class="card sm"><h3>親を直したとき</h3><p class="desc">公開（Publish）すると、<br>使っているファイルに更新の通知が出る。<br>Update で反映</p></div>
+<div class="card sm"><h3>Detach は最後の手段</h3><p class="desc">切り離すと親とのつながりが切れ、<br>更新が届かなくなる</p></div>
+</div></div>
+<aside>手順2のライブラリは、UI_Style 側で Publish してある必要があります。別ファイルで使うときは、最初に1回だけ有効にします。実際に画面で操作しながら見せると伝わります。</aside>
+</section>
+<section id="make" class="hasl" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>実習：画面の作り方</h2><a class="fl" target="_blank" rel="noopener noreferrer" href="https://www.figma.com/design/ukwG0Jba25F0HDmhitGxvh/UI_Style?node-id=445-2&amp;t=r32LT2gzBVLAQxS9-1">Figma で開く ↗</a><p class="sub">Figma勉強会</p></div>
+<div class="bd"><div class="steps s4">
+<div class="card"><p class="num">1</p><h3>start をコピー</h3><p class="desc">「スタート」フレームを<br>複製する</p></div>
+<div class="card"><p class="num">2</p><h3>領域を分ける</h3><p class="desc">header・contents・<br>footer の3つ</p></div>
+<div class="card"><p class="num">3</p><h3>サイズを決める</h3><p class="desc">contents 領域の<br>幅と高さを決める</p></div>
+<div class="card"><p class="num">4</p><h3>パーツを置く</h3><p class="desc">各領域に、<br>Assets からパーツを<br>呼び出して置く</p></div>
+</div>
+<div class="next"><p class="pill pink">サイズの例</p><h3>contents：620 × 900</h3>
+<ul><li>header と footer は、UI_kit のパーツの高さに合わせる</li><li>contents は、その間に収まる大きさで決める</li></ul></div></div>
+<aside>実習の進め方を4ステップで見せます。サイズの数字は例です。実際は、自分で決めてもらいます。</aside>
+</section>
+<script>
+(function(){
+  var bar=document.getElementById('kbtabs'); if(!bar) return;
+  var chips=bar.querySelectorAll('.chip'), pnls=document.querySelectorAll('#kitbody .pnl');
+  function sel(name){
+    chips.forEach(function(c){c.classList.toggle('pk',c.dataset.tab===name);});
+    pnls.forEach(function(p){p.classList.toggle('on',p.dataset.tab===name);});
+  }
+  bar.addEventListener('click',function(e){var c=e.target.closest('.chip'); if(c) sel(c.dataset.tab);});
+  var q=new URLSearchParams(location.search).get('tab'); if(q) sel(q);
+})();
+</script></body>
