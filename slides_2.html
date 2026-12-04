@@ -1,0 +1,396 @@
+<!doctype html><meta charset=utf-8><style>*{margin:0}body{font:32px/1.2 sans-serif}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative}aside{display:none!important}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}@font-face{font-family:'Kosugi Maru';src:url(assets/KosugiMaru-Regular.ttf)}@font-face{font-family:'LINE Seed JP';src:url(assets/LINESeedJP-Regular.ttf)}@page{size:1920px 1080px;margin:0}section{page-break-after:always;break-after:page}</style><style>/* 社内デザイン規則（skills/design_rule）をスライド用に2倍スケールで適用
+   色: ピンク #dd6ea1（優先度1）/ ブルー #4d7de7（優先度2）
+   文字: 本文 #5f5466 / 見出し rgba(0,0,0,.88) / カードタイトル #67676e
+   区切り: 影より線（#e6e6e6）/ ヘッダーは白＋境界線＋弱い影
+   フォント: 和文＝Kosugi Maru（丸ゴシック）/ 英数字＝LINE Seed JP（unicode-range で Latin のみ） */
+:root {
+  --pink: #dd6ea1;
+  --pink-hover: #d45483;
+  --pink-light: rgba(221, 110, 161, 0.12);
+  --pink-border: rgba(221, 110, 161, 0.3);
+  --blue: #4d7de7;
+  --blue-light: rgba(77, 125, 231, 0.1);
+  --text: #5f5466;
+  --title: rgba(0, 0, 0, 0.88);
+  --muted: #67676e;
+  --line: #e6e6e6;
+  --grey: #f4f4f6;
+  --tag-gray: #7c818b;
+}
+
+@font-face {
+  font-family: 'LINE Seed Latin';
+  src: url(assets/LINESeedJP-Regular.ttf);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212;
+}
+
+body {
+  font-family: 'LINE Seed Latin', 'Kosugi Maru', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+}
+
+section {
+  padding: 0;
+  background: var(--grey);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー：ホワイト・左端に会社ロゴ→タイトル */
+.hd {
+  height: 120px;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 48px 0 40px;
+}
+.hd img { width: 114px; height: 88px; object-fit: contain; }
+.hd h2 { font-size: 40px; font-weight: 700; color: var(--title); line-height: 1.2; }
+.hd .sub { margin-left: auto; font-size: 28px; color: var(--muted); }
+
+/* 本文エリア（外郭余白 48px） */
+.bd {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* カード：白＋1px ライン＋角丸（影なし） */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.card.sm { padding: 24px; }
+.card h3 { font-size: 36px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.card .desc { font-size: 28px; color: var(--text); line-height: 1.5; }
+.card.sm h3 { font-size: 28px; }
+.card.sm .desc { font-size: 24px; }
+
+/* ピル（BEFORE=グレー / AFTER・QUIZ=ピンク / 補助=ブルー） */
+.pill {
+  align-self: flex-start;
+  padding: 6px 24px;
+  border-radius: 9999px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+.pill.gray { background: var(--tag-gray); }
+.pill.pink { background: var(--pink); }
+.pill.blue { background: var(--blue); }
+.pill.line { background: #ffffff; color: var(--muted); border: 1px solid var(--line); }
+
+/* 番号マーカー */
+.num {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 44px;
+}
+.ch { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+/* 画像へのピン */
+.host { position: relative; }
+.host img {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  object-fit: cover;
+  background: #ffffff;
+}
+.pin {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 46px;
+}
+
+/* 事例の解説スライド */
+.col { display: flex; flex-direction: column; gap: 12px; }
+.imgs { display: flex; justify-content: center; gap: 64px; }
+.cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+
+/* クイズスライド */
+.quiz { flex-direction: row; gap: 48px; align-items: flex-start; }
+.quiz .q { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.quiz .big { font-size: 52px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.quiz .time { font-size: 36px; color: var(--text); }
+.quiz .hint-t { font-size: 28px; font-weight: 700; color: var(--muted); }
+.quiz ul { font-size: 30px; color: var(--text); line-height: 1.7; }
+.caption { font-size: 28px; color: var(--muted); }
+
+/* 進め方 */
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 32px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
+.row .time { width: 240px; flex: none; text-align: center; font-size: 32px; }
+.row h3 { font-size: 40px; font-weight: 700; color: var(--title); width: 560px; flex: none; }
+.row .desc { font-size: 32px; color: var(--text); }
+
+/* チェック観点 */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; }
+.grid6 .card { display: flex; flex-direction: column; gap: 20px; padding: 40px; }
+.grid6 .card h3 { font-size: 46px; }
+.grid6 .card .desc { font-size: 36px; line-height: 1.6; }
+.grid6 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.grid6 .ch { gap: 16px; }
+
+/* 表紙 */
+.cover .bd { background: #ffffff; justify-content: center; gap: 32px; padding: 48px 128px; }
+.cover h1 { font-size: 128px; font-weight: 700; color: var(--title); line-height: 1.15; }
+.cover .lead { font-size: 56px; color: var(--muted); }
+.cover .who { font-size: 32px; color: var(--text); }
+
+/* まとめ */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards3 .card { padding: 40px; }
+.cards3 .card h3 { font-size: 44px; }
+.cards3 .card .desc { font-size: 34px; line-height: 1.6; }
+.cards3 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.cards3 .ch { gap: 16px; margin-bottom: 16px; }
+.next { border: 2px solid var(--pink-border); background: var(--pink-light); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.next { padding: 40px; gap: 16px; }
+.next h3 { font-size: 52px; font-weight: 700; color: var(--title); }
+.next ul { font-size: 36px; color: var(--text); line-height: 1.7; }
+
+/* 実習スライド */
+.quiz ul b { color: var(--pink-hover); }
+.row .time.pill { width: 240px; flex: none; text-align: center; align-self: center; padding: 8px 0; color: #ffffff; font-size: 32px; }
+.row .time.pill.blue { background: var(--blue); }
+.practice { gap: 24px; padding: 40px; }
+.practice .big { font-size: 64px; }
+.practice .hint-t { font-size: 32px; }
+.practice ul { font-size: 32px; line-height: 1.6; }
+
+/* 縦方向の中央配置 */
+.quiz { align-items: center; }
+.bd.mid { justify-content: center; }
+
+/* Figma勉強会用 */
+.cols { display: flex; gap: 48px; align-items: center; flex: 1; }
+.cols .grow { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cards4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cards4 .card h3, .stack .card h3 { font-size: 36px; }
+.cards4 .card .desc, .stack .card .desc { font-size: 28px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.shot { box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: #ffffff; overflow: hidden; }
+.shot img { display: block; }
+.cap { font-size: 28px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 24px; font-size: 30px; color: var(--title); }
+.chip.pk { border-color: var(--pink-border); background: var(--pink-light); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.steps .card { padding: 28px; }
+.steps h3 { font-size: 34px; }
+.steps .desc { font-size: 28px; line-height: 1.5; }
+.steps .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; margin-bottom: 16px; }
+.code { font-size: 28px; font-weight: 700; color: var(--pink-hover); }
+.sw { display: flex; gap: 20px; }
+.sw div { flex: 1; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 20px 12px; text-align: center; }
+.sw i { display: block; width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px; border: 1px solid var(--line); }
+.sw b { display: block; font-size: 26px; color: var(--title); }
+.sw span { font-size: 24px; color: var(--muted); }
+.tree { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; font-size: 30px; color: var(--title); line-height: 1.5; }
+.tree .l { padding-left: 40px; border-left: 3px solid var(--line); margin-left: 12px; }
+.tree .root { font-weight: 700; font-size: 34px; }
+.tree .inst { color: var(--blue); font-weight: 700; }
+.tree .own { color: var(--pink-hover); font-weight: 700; }
+.tree .sm { font-size: 26px; color: var(--muted); }
+.legend { display: flex; gap: 32px; font-size: 28px; color: var(--muted); }
+.legend b.i { color: var(--blue); }
+.legend b.o { color: var(--pink-hover); }
+table.tb { width: 100%; font-size: 28px; color: var(--text); }
+.bd { justify-content: center; }
+.steps h3 { margin-bottom: 12px; }
+.rows .row .desc { flex: 1; }
+.types .row h3 { width: 280px; font-size: 40px; }
+.types .row .time { width: 200px; }
+.types .row .desc { font-size: 28px; }
+
+.host .b { position: absolute; box-sizing: border-box; border: 3px solid var(--pink); background: rgba(221, 110, 161, 0.18); }
+.host .bp { position: absolute; box-sizing: border-box; border: 3px dashed var(--blue); background: rgba(77, 125, 231, 0.08); }
+.lg { display: flex; align-items: center; gap: 20px; }
+.lg .num { width: 44px; height: 44px; line-height: 44px; font-size: 26px; flex: none; }
+.lg h3 { font-size: 30px; width: 230px; flex: none; color: var(--title); }
+.lg .desc { font-size: 28px; color: var(--text); }
+
+.mid2 { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+
+.steps.s4 { grid-template-columns: repeat(4, 1fr); }
+.steps.s4 h3 { font-size: 38px; }
+.steps.s4 .desc { font-size: 30px; }
+
+.stage { position: relative; width: 1824px; height: 864px; }
+.tabrow { position: absolute; left: 0; top: 0; width: 1824px; height: 88px; background: #f4f4f6; }
+.imgblk { position: absolute; left: 0; top: 104px; width: 1824px; height: 760px; background: #f4f4f6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.tabrow { align-items: flex-start; }
+
+.imgblk { gap: 16px; }
+.memo { font-size: 28px; color: #d45483; border: 2px dashed rgba(221, 110, 161, 0.5); border-radius: 12px; padding: 8px 24px; background: #ffffff; }
+.agenda .row .time { width: 96px; padding: 6px 0; text-align: center; }
+
+.lead2 { font-size: 44px; font-weight: 700; color: var(--title); border-left: 8px solid var(--pink); padding-left: 24px; }
+
+.cards6 .card { display: flex; flex-direction: column; gap: 8px; }
+.cards6 .card h3 { font-size: 38px; }
+.cards6 .card .desc { font-size: 32px; }
+
+.hd .fl { margin-left: auto; font-size: 28px; font-weight: 700; color: var(--blue); text-decoration: underline; }
+.hasl .hd .sub { margin-left: 32px; }
+.agenda .row { gap: 20px; }
+.agenda .row h3 { width: 400px; flex: none; }
+.agenda .row .desc { margin-left: 0; }
+</style><body><section id="cover" class="cover" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>デザイン勉強会</h2></div>
+<div class="bd">
+<p class="pill pink">Figma 勉強会 ②</p>
+<h1>パーツの作り方</h1>
+<p class="lead">変数・コンポーネント・Asset への登録</p>
+</div>
+<aside>前回は「使う側」でした。今回は「作る側」として、パーツを作り、Asset に登録して、みんなが呼び出せる状態にするところまで進めます。60分の予定です。</aside>
+</section>
+<section id="agenda" class="agenda" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>今日の内容</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="rows">
+<div class="row"><p class="pill pink time">01</p><h3>おさらいと準備</h3><p class="desc">前回の復習、作る前に決めること</p></div>
+<div class="row"><p class="pill pink time">02</p><h3>変数（Variables）</h3><p class="desc">色を「名前付きの値」で管理する</p></div>
+<div class="row"><p class="pill pink time">03</p><h3>パーツを作る</h3><p class="desc">Auto layout、コンポーネント、バリアント、プロパティ</p></div>
+<div class="row"><p class="pill pink time">04</p><h3>Asset に登録する</h3><p class="desc">Publish して Assets タブで確認</p></div>
+<div class="row"><p class="pill pink time">05</p><h3>実習</h3><p class="desc">ボタンを1つ作って登録する</p></div>
+</div></div>
+<aside>5つのテーマで進めます。01で前回とつなぎ、02と03が「作る」、04が「登録」、05が実習です。</aside>
+</section>
+<section id="recap" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>前回のおさらいと今日のゴール</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>コンポーネント</h3></div><p class="desc">元になる「親」のパーツ</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>インスタンス</h3></div><p class="desc">親のコピー。<br>親とつながっている</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>Assets タブ</h3></div><p class="desc">登録したパーツを<br>探して置く場所</p></div>
+</div>
+<div class="next"><p class="pill pink">今日のゴール</p><h3>自分で作ったパーツを、Asset に登録する</h3>
+<ul><li>色は変数でそろえる</li><li>状態や文字は、バリアントとプロパティで切り替えられるようにする</li></ul></div></div>
+<aside>前回は、できあがったパーツを呼び出して使う側でした。今回はその元になる「親」を、自分で作ります。</aside>
+</section>
+<section id="before" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>作る前に決めること</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>作るか判断</h3></div><p class="desc">2回以上使うか。<br>直すとき、全部いっしょに<br>変えたいか</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>名前を決める</h3></div><p class="desc">例：btn/green<br>スラッシュで区切ると、<br>Assets でフォルダになる</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>置く場所</h3></div><p class="desc">UI_kit ページの<br>決まったフレームに置く</p></div>
+</div>
+<div class="next"><p class="pill pink">ポイント</p><h3>1回しか使わないものは、コンポーネントにしない</h3></div></div>
+<aside>作りすぎると、Assets タブが探しにくくなります。迷ったら、チームで相談してから追加するのがおすすめです。</aside>
+</section>
+<section id="vars" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>変数（Variables）：色</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3" style="grid-template-columns:repeat(2,1fr)">
+<div class="card"><h3>変数とは</h3><p class="desc">色などの値に「名前」をつけて管理する仕組み。<br>値を1か所変えると、使っている所が全部変わる</p></div>
+<div class="card"><h3>UI_Style の現状</h3><p class="desc">色は、ペイントスタイル<br>（Fill/text_pink など）で管理している</p></div>
+</div>
+<div class="steps s4">
+<div class="card"><p class="num">1</p><h3>Variables を開く</h3><p class="desc">何も選ばず、<br>右パネルの Variables から</p></div>
+<div class="card"><p class="num">2</p><h3>コレクションを作る</h3><p class="desc">例：color</p></div>
+<div class="card"><p class="num">3</p><h3>色の変数を追加</h3><p class="desc">例：color/main</p></div>
+<div class="card"><p class="num">4</p><h3>塗りに適用</h3><p class="desc">塗りの欄で変数を選ぶ</p></div>
+</div></div>
+<aside>今回は練習として、色の変数だけを扱います。間隔や角丸の変数は次回以降です。UI_Style にはまだ変数がないので、実習では自分のファイルで作ります。</aside>
+</section>
+<section id="design" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>手順1：パーツをデザインする</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="steps s4">
+<div class="card"><p class="num">1</p><h3>形を作る</h3><p class="desc">四角と文字を置く</p></div>
+<div class="card"><p class="num">2</p><h3>Auto layout</h3><p class="desc">Shift + A。<br>余白と間隔を決める</p></div>
+<div class="card"><p class="num">3</p><h3>色は変数で</h3><p class="desc">塗りに color/main を適用</p></div>
+<div class="card"><p class="num">4</p><h3>文字は<br>スタイルで</h3><p class="desc">Text スタイルを適用</p></div>
+</div>
+<div class="next"><p class="pill pink">ポイント</p><h3>数値を直接入れず、変数とスタイルを使う</h3></div></div>
+<aside>Auto layout にしておくと、文字が変わってもボタンの大きさが自動で追従します。</aside>
+</section>
+<section id="comp" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>手順2：コンポーネントにして名前をつける</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cols"><div class="grow stack">
+<div class="card"><p class="num">1</p><h3>コンポーネントを作成</h3><p class="desc">パーツを選んで Ctrl/Cmd + Option + K</p></div>
+<div class="card"><p class="num">2</p><h3>名前をつける</h3><p class="desc">スラッシュで階層にする</p></div>
+<div class="card"><p class="num">3</p><h3>説明を書く</h3><p class="desc">使う場面を1行で</p></div>
+</div>
+<div class="tree"><p class="root">Assets での見え方</p><div class="l"><p>btn</p><div class="l"><p class="own">btn/green</p><p class="own">btn/pink</p></div></div></div></div></div>
+<aside>ショートカットは Mac の場合です。環境で違うときは、メニューの Create component から実行できます。名前は、あとから変えると影響が大きいので、最初に決めます。</aside>
+</section>
+<section id="variant" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>手順3：バリアントを作る</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>default</h3></div><p class="desc">ふつうの状態</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>pressed</h3></div><p class="desc">押したときの状態</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>disabled</h3></div><p class="desc">押せない状態</p></div>
+</div>
+<div class="next"><p class="pill pink">ポイント</p><h3>状態の違いは、バリアントでまとめる</h3>
+<ul><li>コンポーネントを選び、＋でバリアントを追加する</li><li>プロパティ名は state のように、短くそろえる</li></ul></div></div>
+<aside>前回の left_1 / disable=true も、バリアントの例です。</aside>
+</section>
+<section id="prop" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>コンポーネントプロパティ</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>Variant</h3></div><p class="desc">状態や色を、<br>選択肢で切り替える</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>Text</h3></div><p class="desc">ボタンの文字を、<br>インスタンスで直接変える</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>Boolean</h3></div><p class="desc">アイコンやバッジを、<br>表示・非表示にする</p></div>
+</div>
+<div class="next"><p class="pill pink">使い分け</p><h3>状態を分けるなら Variant、中身を変えるなら Text・Boolean</h3></div></div>
+<aside>Instance swap（アイコンの差し替え）は、次回以降に扱います。</aside>
+</section>
+<section id="pub" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>手順4：Publish して Asset に登録</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="steps s4">
+<div class="card"><p class="num">1</p><h3>Assets を開く</h3><p class="desc">左サイドバーの<br>Assets タブ</p></div>
+<div class="card"><p class="num">2</p><h3>ライブラリを開く</h3><p class="desc">本のアイコンから</p></div>
+<div class="card"><p class="num">3</p><h3>Publish</h3><p class="desc">変更メモを書いて公開</p></div>
+<div class="card"><p class="num">4</p><h3>確認する</h3><p class="desc">検索欄に名前を入れて探す</p></div>
+</div>
+<div class="next"><p class="pill pink">ポイント</p><h3>Publish するまで、ほかのファイルには出ない</h3></div></div>
+<aside>Publish には、ファイルの編集権限が必要です。操作の位置は Figma のバージョンで変わることがあるので、実際の画面で確認しながら見せます。</aside>
+</section>
+<section id="ops" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>更新と運用ルール</h2><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="cards3" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><h3>直したとき</h3><p class="desc">親を直す。<br>Publish すると、<br>使うファイルに更新通知が出る</p></div>
+<div class="card"><h3>名前の変更・削除</h3><p class="desc">使っている画面に<br>影響が出る。<br>先に相談する</p></div>
+<div class="card"><h3>追加するとき</h3><p class="desc">UI_kit ページの<br>決まった場所に置き、<br>名前の規則に合わせる</p></div>
+</div></div>
+<aside>更新を受け取る側は、Update ボタンで反映します。</aside>
+</section>
+<section id="prac" class="hasl" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>実習：ボタンを1つ作って登録する</h2><a class="fl" target="_blank" rel="noopener noreferrer" href="https://www.figma.com/design/VRqVDZtOjDoQrAflMXrlsn">実習用ファイル ↗</a><a class="fl" style="margin-left:40px" target="_blank" rel="noopener noreferrer" href="https://www.figma.com/design/JS3mJgRGQizxO1blh3msPD">お手本 ↗</a><p class="sub">Figma勉強会 ②</p></div>
+<div class="bd"><div class="rows" style="gap:12px">
+<div class="row"><p class="pill pink time" style="width:96px">1</p><h3 style="width:auto">色の変数を作り、四角に適用</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">2</p><h3 style="width:auto">Auto layout でボタンを作る</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">3</p><h3 style="width:auto">コンポーネント化して名前をつける</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">4</p><h3 style="width:auto">バリアントを1つと、Text プロパティを作る</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">5</p><h3 style="width:auto">Publish して、Assets で確認</h3></div>
+</div>
+<div class="next"><p class="pill pink">時間が余った人</p><h3>Boolean でアイコンを出し入れする</h3></div></div>
+<aside>13分です。実習用ファイルを自分の Drafts に複製して進めます。ファイルには案内と、見本ボタンの仕様、使う4色が入っています。終わったら、お手本ファイルと見比べます。</aside>
+</section>
+</body>
