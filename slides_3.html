@@ -1,0 +1,423 @@
+<!doctype html><meta charset=utf-8><style>*{margin:0}body{font:32px/1.2 sans-serif}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative}aside{display:none!important}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}@font-face{font-family:'Kosugi Maru';src:url(assets/KosugiMaru-Regular.ttf)}@font-face{font-family:'LINE Seed JP';src:url(assets/LINESeedJP-Regular.ttf)}@page{size:1920px 1080px;margin:0}section{page-break-after:always;break-after:page}</style><style>/* 社内デザイン規則（skills/design_rule）をスライド用に2倍スケールで適用
+   色: ピンク #dd6ea1（優先度1）/ ブルー #4d7de7（優先度2）
+   文字: 本文 #5f5466 / 見出し rgba(0,0,0,.88) / カードタイトル #67676e
+   区切り: 影より線（#e6e6e6）/ ヘッダーは白＋境界線＋弱い影
+   フォント: 和文＝Kosugi Maru（丸ゴシック）/ 英数字＝LINE Seed JP（unicode-range で Latin のみ） */
+:root {
+  --pink: #dd6ea1;
+  --pink-hover: #d45483;
+  --pink-light: rgba(221, 110, 161, 0.12);
+  --pink-border: rgba(221, 110, 161, 0.3);
+  --blue: #4d7de7;
+  --blue-light: rgba(77, 125, 231, 0.1);
+  --text: #5f5466;
+  --title: rgba(0, 0, 0, 0.88);
+  --muted: #67676e;
+  --line: #e6e6e6;
+  --grey: #f4f4f6;
+  --tag-gray: #7c818b;
+}
+
+@font-face {
+  font-family: 'LINE Seed Latin';
+  src: url(/_blob/565d4214f4adc63ec939e10d29d03e7b);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212;
+}
+
+body {
+  font-family: 'LINE Seed Latin', 'Kosugi Maru', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+}
+
+section {
+  padding: 0;
+  background: var(--grey);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー：ホワイト・左端に会社ロゴ→タイトル */
+.hd {
+  height: 120px;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 48px 0 40px;
+}
+.hd img { width: 114px; height: 88px; object-fit: contain; }
+.hd h2 { font-size: 40px; font-weight: 700; color: var(--title); line-height: 1.2; }
+.hd .sub { margin-left: auto; font-size: 28px; color: var(--muted); }
+
+/* 本文エリア（外郭余白 48px） */
+.bd {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* カード：白＋1px ライン＋角丸（影なし） */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.card.sm { padding: 24px; }
+.card h3 { font-size: 36px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.card .desc { font-size: 28px; color: var(--text); line-height: 1.5; }
+.card.sm h3 { font-size: 28px; }
+.card.sm .desc { font-size: 24px; }
+
+/* ピル（BEFORE=グレー / AFTER・QUIZ=ピンク / 補助=ブルー） */
+.pill {
+  align-self: flex-start;
+  padding: 6px 24px;
+  border-radius: 9999px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+.pill.gray { background: var(--tag-gray); }
+.pill.pink { background: var(--pink); }
+.pill.blue { background: var(--blue); }
+.pill.line { background: #ffffff; color: var(--muted); border: 1px solid var(--line); }
+
+/* 番号マーカー */
+.num {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 44px;
+}
+.ch { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+/* 画像へのピン */
+.host { position: relative; }
+.host img {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  object-fit: cover;
+  background: #ffffff;
+}
+.pin {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 46px;
+}
+
+/* 事例の解説スライド */
+.col { display: flex; flex-direction: column; gap: 12px; }
+.imgs { display: flex; justify-content: center; gap: 64px; }
+.cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+
+/* クイズスライド */
+.quiz { flex-direction: row; gap: 48px; align-items: flex-start; }
+.quiz .q { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.quiz .big { font-size: 52px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.quiz .time { font-size: 36px; color: var(--text); }
+.quiz .hint-t { font-size: 28px; font-weight: 700; color: var(--muted); }
+.quiz ul { font-size: 30px; color: var(--text); line-height: 1.7; }
+.caption { font-size: 28px; color: var(--muted); }
+
+/* 進め方 */
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 32px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
+.row .time { width: 240px; flex: none; text-align: center; font-size: 32px; }
+.row h3 { font-size: 40px; font-weight: 700; color: var(--title); width: 560px; flex: none; }
+.row .desc { font-size: 32px; color: var(--text); }
+
+/* チェック観点 */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; }
+.grid6 .card { display: flex; flex-direction: column; gap: 20px; padding: 40px; }
+.grid6 .card h3 { font-size: 46px; }
+.grid6 .card .desc { font-size: 36px; line-height: 1.6; }
+.grid6 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.grid6 .ch { gap: 16px; }
+
+/* 表紙 */
+.cover .bd { background: #ffffff; justify-content: center; gap: 32px; padding: 48px 128px; }
+.cover h1 { font-size: 128px; font-weight: 700; color: var(--title); line-height: 1.15; }
+.cover .lead { font-size: 56px; color: var(--muted); }
+.cover .who { font-size: 32px; color: var(--text); }
+
+/* まとめ */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards3 .card { padding: 40px; }
+.cards3 .card h3 { font-size: 44px; }
+.cards3 .card .desc { font-size: 34px; line-height: 1.6; }
+.cards3 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.cards3 .ch { gap: 16px; margin-bottom: 16px; }
+.next { border: 2px solid var(--pink-border); background: var(--pink-light); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.next { padding: 40px; gap: 16px; }
+.next h3 { font-size: 52px; font-weight: 700; color: var(--title); }
+.next ul { font-size: 36px; color: var(--text); line-height: 1.7; }
+
+/* 実習スライド */
+.quiz ul b { color: var(--pink-hover); }
+.row .time.pill { width: 240px; flex: none; text-align: center; align-self: center; padding: 8px 0; color: #ffffff; font-size: 32px; }
+.row .time.pill.blue { background: var(--blue); }
+.practice { gap: 24px; padding: 40px; }
+.practice .big { font-size: 64px; }
+.practice .hint-t { font-size: 32px; }
+.practice ul { font-size: 32px; line-height: 1.6; }
+
+/* 縦方向の中央配置 */
+.quiz { align-items: center; }
+.bd.mid { justify-content: center; }
+
+/* Figma勉強会用 */
+.cols { display: flex; gap: 48px; align-items: center; flex: 1; }
+.cols .grow { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cards4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cards4 .card h3, .stack .card h3 { font-size: 36px; }
+.cards4 .card .desc, .stack .card .desc { font-size: 28px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.shot { box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: #ffffff; overflow: hidden; }
+.shot img { display: block; }
+.cap { font-size: 28px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 24px; font-size: 30px; color: var(--title); }
+.chip.pk { border-color: var(--pink-border); background: var(--pink-light); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.steps .card { padding: 28px; }
+.steps h3 { font-size: 34px; }
+.steps .desc { font-size: 28px; line-height: 1.5; }
+.steps .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; margin-bottom: 16px; }
+.code { font-size: 28px; font-weight: 700; color: var(--pink-hover); }
+.sw { display: flex; gap: 20px; }
+.sw div { flex: 1; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 20px 12px; text-align: center; }
+.sw i { display: block; width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px; border: 1px solid var(--line); }
+.sw b { display: block; font-size: 26px; color: var(--title); }
+.sw span { font-size: 24px; color: var(--muted); }
+.tree { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; font-size: 30px; color: var(--title); line-height: 1.5; }
+.tree .l { padding-left: 40px; border-left: 3px solid var(--line); margin-left: 12px; }
+.tree .root { font-weight: 700; font-size: 34px; }
+.tree .inst { color: var(--blue); font-weight: 700; }
+.tree .own { color: var(--pink-hover); font-weight: 700; }
+.tree .sm { font-size: 26px; color: var(--muted); }
+.legend { display: flex; gap: 32px; font-size: 28px; color: var(--muted); }
+.legend b.i { color: var(--blue); }
+.legend b.o { color: var(--pink-hover); }
+table.tb { width: 100%; font-size: 28px; color: var(--text); }
+.bd { justify-content: center; }
+.steps h3 { margin-bottom: 12px; }
+.rows .row .desc { flex: 1; }
+.types .row h3 { width: 280px; font-size: 40px; }
+.types .row .time { width: 200px; }
+.types .row .desc { font-size: 28px; }
+
+.host .b { position: absolute; box-sizing: border-box; border: 3px solid var(--pink); background: rgba(221, 110, 161, 0.18); }
+.host .bp { position: absolute; box-sizing: border-box; border: 3px dashed var(--blue); background: rgba(77, 125, 231, 0.08); }
+.lg { display: flex; align-items: center; gap: 20px; }
+.lg .num { width: 44px; height: 44px; line-height: 44px; font-size: 26px; flex: none; }
+.lg h3 { font-size: 30px; width: 230px; flex: none; color: var(--title); }
+.lg .desc { font-size: 28px; color: var(--text); }
+
+.mid2 { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+
+.steps.s4 { grid-template-columns: repeat(4, 1fr); }
+.steps.s4 h3 { font-size: 38px; }
+.steps.s4 .desc { font-size: 30px; }
+
+.stage { position: relative; width: 1824px; height: 864px; }
+.tabrow { position: absolute; left: 0; top: 0; width: 1824px; height: 88px; background: #f4f4f6; }
+.imgblk { position: absolute; left: 0; top: 104px; width: 1824px; height: 760px; background: #f4f4f6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.tabrow { align-items: flex-start; }
+
+.imgblk { gap: 16px; }
+.memo { font-size: 28px; color: #d45483; border: 2px dashed rgba(221, 110, 161, 0.5); border-radius: 12px; padding: 8px 24px; background: #ffffff; }
+.agenda .row .time { width: 96px; padding: 6px 0; text-align: center; }
+
+.lead2 { font-size: 44px; font-weight: 700; color: var(--title); border-left: 8px solid var(--pink); padding-left: 24px; }
+
+.cards6 .card { display: flex; flex-direction: column; gap: 8px; }
+.cards6 .card h3 { font-size: 38px; }
+.cards6 .card .desc { font-size: 32px; }
+
+.hd .fl { margin-left: auto; font-size: 28px; font-weight: 700; color: var(--blue); text-decoration: underline; }
+.hasl .hd .sub { margin-left: 32px; }
+.agenda .row { gap: 20px; }
+.agenda .row h3 { width: 400px; flex: none; }
+.agenda .row .desc { margin-left: 0; }
+</style><body><section id="cover" class="cover" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>デザイン勉強会</h2></div>
+<div class="bd">
+<p class="pill pink">Figma 勉強会 ③</p>
+<h1>Auto layout と<br>レスポンシブ</h1>
+<p class="lead">サイズが変わっても崩れないパーツの作り方</p>
+</div>
+<aside>前回は、パーツを作って Asset に登録しました。今回は、そのパーツを「文字が増えても、画面幅が変わっても崩れない」形にします。60分の予定です。</aside>
+</section>
+<section id="agenda" class="agenda" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>今日の内容</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="rows">
+<div class="row"><p class="pill pink time">01</p><h3>おさらいと課題</h3><p class="desc">固定サイズだと何が困るか</p></div>
+<div class="row"><p class="pill pink time">02</p><h3>Auto layout とサイズ</h3><p class="desc">基本の4設定、Hug / Fill / Fixed</p></div>
+<div class="row"><p class="pill pink time">03</p><h3>ポップアップの作り方</h3><p class="desc">構造、手順、サイズ設定の一覧</p></div>
+<div class="row"><p class="pill pink time">04</p><h3>レスポンシブと確認</h3><p class="desc">Constraints、つまずきポイント</p></div>
+<div class="row"><p class="pill pink time">05</p><h3>実習</h3><p class="desc">崩れないポップアップを作る</p></div>
+</div></div>
+<aside>5つのテーマで進めます。02が土台、03がポップアップを作る本編、05が実習です。</aside>
+</section>
+<section id="recap" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>前回のおさらいと今日のゴール</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>変数</h3></div><p class="desc">色を名前付きの値で<br>管理する</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>コンポーネント</h3></div><p class="desc">バリアントとプロパティで<br>切り替える</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>Publish</h3></div><p class="desc">Assets に登録して<br>みんなが使える状態にする</p></div>
+</div>
+<div class="next"><p class="pill pink">今日のゴール</p><h3>文字や画面幅が変わっても、崩れないパーツを作る</h3>
+<ul><li>Auto layout で「中身に合わせて」伸び縮みさせる</li><li>親の幅に合わせて広がる設定（Fill）を使い分ける</li></ul></div></div>
+<aside>前回のボタンは、文字が長くなっても広がりました。あれは Auto layout のおかげです。今回はその仕組みを一歩深く見ます。</aside>
+</section>
+<section id="before" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>課題：固定サイズだと、何が困るか</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols">
+<div class="grow stack">
+<div class="card"><p class="pill gray">BEFORE</p><h3>手で幅を合わせている</h3><p class="desc">文字が増えるたびに、四角を引き伸ばして、余白を目で合わせ直す</p></div>
+<div class="card"><p class="pill pink">AFTER</p><h3>Auto layout にする</h3><p class="desc">中身に合わせて、自動で伸び縮み。余白の数値もそろう</p></div>
+</div>
+<div class="grow stack">
+<div class="card sm"><h3>よくある困りごと</h3><ul class="desc"><li>ポップアップの文言を変えたら、はみ出した</li><li>余白が、パーツごとにバラバラ</li><li>画面幅ごとに作り直している</li></ul></div>
+</div></div></div>
+<aside>コンポーネントの運用でも、Auto layout になっていないパーツは直す手間が大きくなります。まずは「なぜ必要か」を共有します。</aside>
+</section>
+<section id="basic" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>Auto layout の基本：4つの設定</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cards4">
+<div class="card"><div class="ch"><p class="num">1</p><h3>方向</h3></div><p class="desc">縦に並べるか、横に並べるか</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>間隔（Gap）</h3></div><p class="desc">子どうしのあいだの余白。Auto にすると両端に振り分け</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>パディング</h3></div><p class="desc">枠の内側の余白。上下・左右を別々に指定できる</p></div>
+<div class="card"><div class="ch"><p class="num">4</p><h3>整列</h3></div><p class="desc">並べる向きに対して、どこに寄せるか</p></div>
+</div>
+<div class="next"><p class="pill pink">つけ方</p><h3>要素を選んで Shift + A</h3></div></div>
+<aside>ショートカットは Shift + A です。右パネルの Auto layout の欄で、この4つを触ります。余白の数値は、前回決めた変数やルールにそろえるときれいです。</aside>
+</section>
+<section id="sizing" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>サイズの決め方：Hug・Fill・Fixed</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="rows types" style="gap:12px">
+<div class="row"><p class="pill pink time">Hug</p><h3>Hug contents</h3><p class="desc">自分の中身に合わせる。ボタンやタグ向き</p></div>
+<div class="row"><p class="pill pink time">Fill</p><h3>Fill container</h3><p class="desc">親の空きを埋める。親が広がれば一緒に広がる</p></div>
+<div class="row"><p class="pill pink time">Fixed</p><h3>Fixed</h3><p class="desc">数値で固定。親が変わっても、そのまま</p></div>
+</div>
+<div class="next"><p class="pill pink">覚え方</p><h3>Hug は「中身が決める」、Fill は「親が決める」</h3><ul><li>Fill は、親が Auto layout のときだけ選べる</li><li>幅と高さは、別々に決められる</li></ul></div></div>
+<aside>Fill は、親フレームが余らせている空間を埋める設定です。親が 600 なら 600 に合わせて、800 になれば 800 に合わせて広がります。Fixed は数字を入れた値のまま動きません。</aside>
+</section>
+<section id="hugfill" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>図で比べる：Hug と Fill</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div class="card" style="display:flex;flex-direction:column;gap:20px"><p class="pill gray">Hug contents</p><h3>中身が決める</h3><div><p style="font-size:26px;color:var(--muted);margin:0 0 8px 0">① 親の幅 460、中身「OK」</p><div style="border:3px dashed #b9b9c4;border-radius:12px;padding:16px;background:#fff;display:flex;width:460px;justify-content:flex-start"><div style="background:var(--pink);color:#fff;font-size:32px;font-weight:700;padding:16px 28px;border-radius:12px;text-align:center;width:fit-content">OK</div></div></div><div><p style="font-size:26px;color:var(--muted);margin:0 0 8px 0">② 親の幅は同じ 460、中身が長くなる</p><div style="border:3px dashed #b9b9c4;border-radius:12px;padding:16px;background:#fff;display:flex;width:460px;justify-content:flex-start"><div style="background:var(--pink);color:#fff;font-size:32px;font-weight:700;padding:16px 28px;border-radius:12px;text-align:center;width:fit-content">ながいラベルのボタン</div></div></div><p class="desc">親が同じでも、中身が変わると、箱の大きさが変わる</p></div>
+<div class="card" style="display:flex;flex-direction:column;gap:20px"><p class="pill pink">Fill container</p><h3>親が決める</h3><div><p style="font-size:26px;color:var(--muted);margin:0 0 8px 0">① 親の幅 320、中身は「OK」</p><div style="border:3px dashed #b9b9c4;border-radius:12px;padding:16px;background:#fff;display:flex;width:320px;justify-content:flex-start"><div style="background:var(--pink);color:#fff;font-size:32px;font-weight:700;padding:16px 28px;border-radius:12px;text-align:center;width:100%">OK</div></div></div><div><p style="font-size:26px;color:var(--muted);margin:0 0 8px 0">② 親が広がって 560、中身は同じ「OK」</p><div style="border:3px dashed #b9b9c4;border-radius:12px;padding:16px;background:#fff;display:flex;width:560px;justify-content:flex-start"><div style="background:var(--pink);color:#fff;font-size:32px;font-weight:700;padding:16px 28px;border-radius:12px;text-align:center;width:100%">OK</div></div></div><p class="desc">中身が同じでも、親が変わると、箱の大きさが変わる</p></div>
+</div></div>
+<aside>左は Hug。親の幅は同じで、中の文字が長くなると箱が広がります。右は Fill。中の文字は同じで、親が広がると箱も一緒に広がります。ピンクの箱が、それぞれの部品です。</aside>
+</section>
+<section id="fill" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>Fill と Fixed の違い（タイトルの例）</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols"><div class="grow stack">
+<div class="card"><p class="pill gray">BEFORE：Fixed 580</p><h3>数字を入れて、固定</h3><p class="desc">ポップアップを 400 に縮めても 580 のまま。はみ出して、中央からずれる</p></div>
+<div class="card"><p class="pill pink">AFTER：Fill container</p><h3>親に合わせて、自動で伸び縮み</h3><p class="desc">400 でも 800 でも、余白を除いた幅にぴったり収まる</p></div>
+<div class="card sm"><h3>文字は「Fill ＋ Auto height」</h3><p class="desc">幅は親に合わせ、高さは文字量に合わせる。これで折り返しと高さ変化が両立する</p></div>
+</div><div class="shot"><img src="practice_images/popup_ex1.png" alt="ポップアップの例" style="width:420px"></div></div></div>
+<aside>タイトルの例です。ポップアップの幅が変わっても、中の部品が Fill なら自動で追従します。数字を打ち直す必要がありません。文字には、高さを自動にする Auto height も合わせて設定します。</aside>
+</section>
+<section id="minmax" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>伸びすぎ・縮みすぎを止める</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols"><div class="grow stack">
+<div class="card"><div class="ch"><p class="num">1</p><h3>最小幅・最大幅</h3></div><p class="desc">Add min width / max width で、幅の下限と上限を決める</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>使いどころ</h3></div><p class="desc">本文は読みやすい幅で止める。ボタンは短くなりすぎないようにする</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>高さにも指定できる</h3></div><p class="desc">タップしやすい高さを下限にしておく</p></div>
+</div>
+<div class="tree"><p class="root">ポップアップ本文</p><div class="l"><p>幅 <span class="own">Fill container</span></p><p>最大幅 <span class="own">600</span>（例）</p><p class="sm">→ 画面が広くても 600 で止まる</p></div></div></div></div>
+<aside>Fill だけだと、画面が広いときに延々と伸びます。最大幅を入れると、レスポンシブらしい動きになります。数値は例です。</aside>
+</section>
+<section id="pop1" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>ポップアップの作り方①：構造</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols"><div class="grow stack">
+<div class="card sm"><h3>3つの塊を、縦に並べる</h3><p class="desc">タイトル、本文の枠、ボタン行。外側は縦の Auto layout</p></div>
+<div class="tree"><p class="root">popup（縦）</p><div class="l"><p>タイトル</p><p>本文の枠（縦）</p><div class="l"><p>本文</p></div><p>ボタン行（横）</p><div class="l"><p>ボタン / ボタン</p></div></div></div>
+</div><div class="shot"><img src="practice_images/popup_ex1.png" alt="ポップアップの例" style="width:460px"></div></div></div>
+<aside>外側は縦、ボタン行だけ横です。本文は緑の枠の中に入れて、枠ごと Auto layout にします。ボタンは前回作った btn のインスタンスをそのまま使います。</aside>
+</section>
+<section id="pop2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>ポップアップの作り方②：手順</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="steps">
+<div class="card"><p class="num">1</p><h3>並べる</h3><p class="desc">タイトル・本文・ボタン2つを置く</p></div>
+<div class="card"><p class="num">2</p><h3>塊にする</h3><p class="desc">本文は枠に入れて Shift + A。ボタン2つも Shift + A（横）</p></div>
+<div class="card"><p class="num">3</p><h3>全体を縦に</h3><p class="desc">全部を選んで Shift + A。方向は「縦」</p></div>
+<div class="card"><p class="num">4</p><h3>サイズを決める</h3><p class="desc">次のスライドの表のとおりに Fill / Hug / Fixed</p></div>
+<div class="card"><p class="num">5</p><h3>確認する</h3><p class="desc">文字を長く・短くして、幅も変えてみる</p></div>
+</div></div>
+<aside>小さい塊から作って、最後に全体を縦に並べます。サイズの設定は、最後にまとめて行うと迷いません。</aside>
+</section>
+<section id="pop3" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>ポップアップの作り方③：サイズ設定の一覧</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><table class="tb" style="border-collapse:collapse;font-size:32px">
+<tr style="background:#fff"><th style="text-align:left;padding:14px 20px;border:1px solid var(--line)">レイヤー</th><th style="padding:14px 20px;border:1px solid var(--line)">幅</th><th style="padding:14px 20px;border:1px solid var(--line)">高さ</th></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">popup 本体</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fixed</b> 600</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Hug</b></td></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">タイトル</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fill</b></td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Hug</b>（Auto height）</td></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">本文の枠</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fill</b></td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Hug</b>（最小高さ 200）</td></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">本文の文字</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fill</b></td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Hug</b>（Auto height）</td></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">ボタン行</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fill</b></td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Hug</b></td></tr>
+<tr style="background:#fff"><td style="padding:14px 20px;border:1px solid var(--line)">ボタン（2つ）</td><td style="padding:14px 20px;border:1px solid var(--line)"><b>Fill</b></td><td style="padding:14px 20px;border:1px solid var(--line)">パーツのまま（70）</td></tr>
+</table></div>
+<aside>設定の考え方は2つです。外枠だけ幅を Fixed にして、中の部品はすべて Fill。高さは、すべて Hug にして中身に任せます。数値の600や200、70は例です。</aside>
+</section>
+<section id="resp" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>レスポンシブ：画面幅が変わるとき</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols"><div class="grow stack">
+<div class="card"><p class="pill blue">Auto layout の中</p><h3>Fill と Min / Max で動かす</h3><p class="desc">親の幅が変われば、子も追従する</p></div>
+<div class="card"><p class="pill blue">Auto layout の外</p><h3>Constraints で動かす</h3><p class="desc">Left / Right / Left &amp; Right / Center / Scale で、親のどこに固定するか決める</p></div>
+</div>
+<div class="tree"><p class="root">画面幅の目安（例）</p><div class="l"><p>SP　375</p><p>Tablet　768</p><p>PC　1440</p><p class="sm">→ フレームの幅を変えて確認</p></div></div></div></div>
+<aside>幅の数値は例です。チームで使うブレークポイントがあれば、それに合わせてください。フレームをリサイズして、動きを確かめるのが一番早いです。</aside>
+</section>
+<section id="check" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>つまずきやすいところ</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="grid6">
+<div class="card"><div class="ch"><p class="num">1</p><h3>Fill が選べない</h3></div><p class="desc">親が Auto layout か確認</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>広がらない</h3></div><p class="desc">親も Fill / Fixed か確認。親が Hug だと広がらない</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>文字が折り返さない</h3></div><p class="desc">テキストの幅を Fill か Fixed に</p></div>
+<div class="card"><div class="ch"><p class="num">4</p><h3>余白が合わない</h3></div><p class="desc">Gap とパディングの両方を確認</p></div>
+<div class="card"><div class="ch"><p class="num">5</p><h3>位置がずれる</h3></div><p class="desc">Absolute になっていないか確認</p></div>
+<div class="card"><div class="ch"><p class="num">6</p><h3>インスタンスで崩れる</h3></div><p class="desc">親コンポーネント側の設定を直す</p></div>
+</div></div>
+<aside>困ったら、まずこの6つを上から確認します。</aside>
+</section>
+<section id="prac" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>実習：崩れないポップアップを作る</h2><p class="sub">Figma勉強会 ③</p></div>
+<div class="bd"><div class="cols" style="flex:none;align-items:flex-start"><div class="rows grow" style="gap:12px">
+<div class="row"><p class="pill pink time" style="width:96px">1</p><h3 style="width:auto;font-size:34px">縦に並べる（Shift + A、方向は縦）</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">2</p><h3 style="width:auto;font-size:34px">ボタン行を作る（ボタン2つ、方向は横）</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">3</p><h3 style="width:auto;font-size:34px">サイズを決める（前の表のとおり）</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">4</p><h3 style="width:auto;font-size:34px">余白をそろえる</h3></div>
+<div class="row"><p class="pill pink time" style="width:96px">5</p><h3 style="width:auto;font-size:34px">文字と幅を変えて確認する</h3></div>
+</div><div class="shot"><img src="practice_images/popup_ex1.png" alt="ポップアップの例" style="width:420px"></div></div>
+<div class="next"><p class="pill pink">時間が余った人</p><h3>コンポーネント化して Publish する</h3></div></div>
+<aside>15分です。お手本は UI_Style の popup_sample（practice ページの 12/11 セクション）です。実習用ファイルは前回と同じ手順で、自分の Drafts に複製して進めます。</aside>
+</section>
+</body>
