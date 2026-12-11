@@ -1,0 +1,309 @@
+<!doctype html><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><style>*{margin:0}body{font:32px/1.2 sans-serif}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative}aside{display:none!important}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}@font-face{font-family:'Kosugi Maru';src:url(assets/KosugiMaru-Regular.ttf)}@font-face{font-family:'LINE Seed JP';src:url(assets/LINESeedJP-Regular.ttf)}@page{size:1920px 1080px;margin:0}section{page-break-after:always;break-after:page}</style><style>/* 社内デザイン規則（skills/design_rule）をスライド用に2倍スケールで適用
+   色: ピンク #dd6ea1（優先度1）/ ブルー #4d7de7（優先度2）
+   文字: 本文 #5f5466 / 見出し rgba(0,0,0,.88) / カードタイトル #67676e
+   区切り: 影より線（#e6e6e6）/ ヘッダーは白＋境界線＋弱い影
+   フォント: 和文＝Kosugi Maru（丸ゴシック）/ 英数字＝LINE Seed JP（unicode-range で Latin のみ） */
+:root {
+  --pink: #dd6ea1;
+  --pink-hover: #d45483;
+  --pink-light: rgba(221, 110, 161, 0.12);
+  --pink-border: rgba(221, 110, 161, 0.3);
+  --blue: #4d7de7;
+  --blue-light: rgba(77, 125, 231, 0.1);
+  --text: #5f5466;
+  --title: rgba(0, 0, 0, 0.88);
+  --muted: #67676e;
+  --line: #e6e6e6;
+  --grey: #f4f4f6;
+  --tag-gray: #7c818b;
+}
+
+@font-face {
+  font-family: 'LINE Seed Latin';
+  src: url(assets/LINESeedJP-Regular.ttf);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212;
+}
+
+body {
+  font-family: 'LINE Seed Latin', 'Kosugi Maru', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+}
+
+section {
+  padding: 0;
+  background: var(--grey);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー：ホワイト・左端に会社ロゴ→タイトル */
+.hd {
+  height: 120px;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 48px 0 40px;
+}
+.hd img { width: 114px; height: 88px; object-fit: contain; }
+.hd h2 { font-size: 40px; font-weight: 700; color: var(--title); line-height: 1.2; }
+.hd .sub { margin-left: auto; font-size: 28px; color: var(--muted); }
+
+/* 本文エリア（外郭余白 48px） */
+.bd {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* カード：白＋1px ライン＋角丸（影なし） */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.card.sm { padding: 24px; }
+.card h3 { font-size: 36px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.card .desc { font-size: 28px; color: var(--text); line-height: 1.5; }
+.card.sm h3 { font-size: 28px; }
+.card.sm .desc { font-size: 24px; }
+
+/* ピル（BEFORE=グレー / AFTER・QUIZ=ピンク / 補助=ブルー） */
+.pill {
+  align-self: flex-start;
+  padding: 6px 24px;
+  border-radius: 9999px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+.pill.gray { background: var(--tag-gray); }
+.pill.pink { background: var(--pink); }
+.pill.blue { background: var(--blue); }
+.pill.line { background: #ffffff; color: var(--muted); border: 1px solid var(--line); }
+
+/* 番号マーカー */
+.num {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 44px;
+}
+.ch { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+/* 画像へのピン */
+.host { position: relative; }
+.host img {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  object-fit: cover;
+  background: #ffffff;
+}
+.pin {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 46px;
+}
+
+/* 事例の解説スライド */
+.col { display: flex; flex-direction: column; gap: 12px; }
+.imgs { display: flex; justify-content: center; gap: 64px; }
+.cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+
+/* クイズスライド */
+.quiz { flex-direction: row; gap: 48px; align-items: flex-start; }
+.quiz .q { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.quiz .big { font-size: 52px; font-weight: 700; color: var(--title); line-height: 1.3; }
+.quiz .time { font-size: 36px; color: var(--text); }
+.quiz .hint-t { font-size: 28px; font-weight: 700; color: var(--muted); }
+.quiz ul { font-size: 30px; color: var(--text); line-height: 1.7; }
+.caption { font-size: 28px; color: var(--muted); }
+
+/* 進め方 */
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 32px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
+.row .time { width: 240px; flex: none; text-align: center; font-size: 32px; }
+.row h3 { font-size: 40px; font-weight: 700; color: var(--title); width: 560px; flex: none; }
+.row .desc { font-size: 32px; color: var(--text); }
+
+/* チェック観点 */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; }
+.grid6 .card { display: flex; flex-direction: column; gap: 20px; padding: 40px; }
+.grid6 .card h3 { font-size: 46px; }
+.grid6 .card .desc { font-size: 36px; line-height: 1.6; }
+.grid6 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.grid6 .ch { gap: 16px; }
+
+/* 表紙 */
+.cover .bd { background: #ffffff; justify-content: center; gap: 32px; padding: 48px 128px; }
+.cover h1 { font-size: 128px; font-weight: 700; color: var(--title); line-height: 1.15; }
+.cover .lead { font-size: 56px; color: var(--muted); }
+.cover .who { font-size: 32px; color: var(--text); }
+
+/* まとめ */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards3 .card { padding: 40px; }
+.cards3 .card h3 { font-size: 44px; }
+.cards3 .card .desc { font-size: 34px; line-height: 1.6; }
+.cards3 .num { width: 56px; height: 56px; line-height: 56px; font-size: 32px; }
+.cards3 .ch { gap: 16px; margin-bottom: 16px; }
+.next { border: 2px solid var(--pink-border); background: var(--pink-light); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.next { padding: 40px; gap: 16px; }
+.next h3 { font-size: 52px; font-weight: 700; color: var(--title); }
+.next ul { font-size: 36px; color: var(--text); line-height: 1.7; }
+
+/* 実習スライド */
+.quiz ul b { color: var(--pink-hover); }
+.row .time.pill { width: 240px; flex: none; text-align: center; align-self: center; padding: 8px 0; color: #ffffff; font-size: 32px; }
+.row .time.pill.blue { background: var(--blue); }
+.practice { gap: 24px; padding: 40px; }
+.practice .big { font-size: 64px; }
+.practice .hint-t { font-size: 32px; }
+.practice ul { font-size: 32px; line-height: 1.6; }
+
+/* 縦方向の中央配置 */
+.quiz { align-items: center; }
+.bd.mid { justify-content: center; }
+</style><body><section id="cover" class="cover" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>デザイン勉強会</h2></div>
+<div class="bd">
+<p class="pill pink">勉強会 #3</p>
+<h1>ロゴ品質チェック</h1>
+<p class="lead">事例②とミニ演習、そして2回目の課題</p>
+<p class="who">ナム ジュリ ｜ [開催日]</p>
+</div>
+<aside>導入。第1回・第2回の振り返りから入ります。今日も最後に、自分の手で直す課題（2回目）を出すことを先に伝えます。</aside>
+</section>
+<section id="agenda" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>今日の進め方（90分）</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd"><div class="rows">
+<div class="row"><p class="pill pink time">0〜10分</p><h3>振り返り</h3><p class="desc">第1回・第2回で出た気づきと、6つの視点のおさらい</p></div>
+<div class="row"><p class="pill pink time">10〜40分</p><h3>事例②のクイズと解説</h3><p class="desc">改善点を3つ挙げ、Before → After で答え合わせ</p></div>
+<div class="row"><p class="pill blue time">40〜65分</p><h3>ミニ演習（25分）</h3><p class="desc">別の1点で、改善点を3つ言葉で共有する（手は動かさない）</p></div>
+<div class="row"><p class="pill gray time">65〜85分</p><h3>2回目の課題の説明</h3><p class="desc">素材の配布、提出物、期限</p></div>
+<div class="row"><p class="pill gray time">85〜90分</p><h3>質疑応答</h3><p class="desc">次回（4/13）は、課題を見せ合い、なぜ・どこを直したか、どれだけ効いたかを話し合います</p></div>
+</div></div>
+<aside>全体の流れを見せます。第1回と同じ形で進めることを伝えます。振り返りの内容は第2回の討論の結果を見て入れます。</aside>
+</section>
+<section id="checks" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>チェック観点：6つの視点</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd">
+<div class="grid6">
+<div class="card"><div class="ch"><p class="num">1</p><h3>文字の視認性</h3></div><p class="desc">太さ・コントラスト・フチで、小さくても読める</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>メリハリ</h3></div><p class="desc">大きさと太さに強弱をつけ、メインとサブを分ける</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>下地・背景との分離</h3></div><p class="desc">文字もモチーフも、下地や背景に埋もれさせない</p></div>
+<div class="card"><div class="ch"><p class="num">4</p><h3>モチーフの形</h3></div><p class="desc">シルエットをはっきりさせ、意味が伝わる位置に置く</p></div>
+<div class="card"><div class="ch"><p class="num">5</p><h3>色の整理</h3></div><p class="desc">色数を絞り、差し色で変化をつける</p></div>
+<div class="card"><div class="ch"><p class="num">6</p><h3>立体感・動き</h3></div><p class="desc">影・奥行き・曲線で、前後関係と動きを出す</p></div>
+</div>
+</div>
+<aside>普段のフィードバックで繰り返し見ている観点です。次の事例では、この6つのどれが効いているかを探してもらいます。</aside>
+</section>
+<section id="q2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>事例② 「パラレル彼女」</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd quiz">
+<div class="col" style="width:1000px"><p class="pill gray">BEFORE</p>
+<div class="host" style="width:1000px;height:707px"><img src="assets/before2.png" alt="パラレル彼女 ロゴ Before" style="width:1000px;height:707px"></div></div>
+<div class="card q"><p class="pill pink">QUIZ</p><p class="big">改善点を3つ<br>挙げてください</p><p class="time">考える時間：3分</p><p class="hint-t">観点のヒント</p>
+<ul><li>文字の視認性</li><li>メリハリ</li><li>下地・背景との分離</li><li>色の整理</li><li>立体感・動き</li></ul></div>
+</div>
+<aside>After はまだ見せません。3分間、各自で3つ書き出してもらい、数人に発表してもらってから次へ進みます。</aside>
+</section>
+<section id="a2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>事例② 解説：Before → After</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd mid">
+<div class="imgs">
+<div class="col"><p class="pill gray">BEFORE</p><div class="host" style="width:600px;height:424px"><img src="assets/before2.png" alt="Before" style="width:600px;height:424px"></div></div>
+<div class="col"><p class="pill pink">AFTER</p><div class="host" style="width:600px;height:442px"><img src="assets/after2.png" alt="After" style="width:600px;height:442px"></div></div>
+</div>
+<div class="cards3">
+<div class="card sm"><div class="ch"><p class="num">1</p><h3>下地との分離</h3></div><p class="desc">白い外フチを足し、背景の水色から文字を浮かせる</p></div>
+<div class="card sm"><div class="ch"><p class="num">2</p><h3>立体感</h3></div><p class="desc">グラデとハイライトでぷっくりさせ、前後関係を出す</p></div>
+<div class="card sm"><div class="ch"><p class="num">3</p><h3>サブの階層</h3></div><p class="desc">サブをリボンに載せ、メインとの差と読みやすさを確保</p></div>
+</div></div>
+<aside>クイズで出た意見と、どの観点が重なったかを確認しながら説明します。</aside>
+</section>
+<section id="p3" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>ミニ演習：「ラブ開演」ロゴ</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd quiz">
+<div class="col" style="width:1120px"><p class="pill gray">BEFORE</p>
+<div class="host" style="width:1120px;height:536px"><img src="assets/mini_practice_2.png" alt="ラブ開演 ロゴ Before" style="width:1120px;height:536px"></div></div>
+<div class="card q practice"><p class="pill pink">MINI PRACTICE</p><p class="big">制限時間：25分</p>
+<p class="hint-t">やること</p><ul><li>6つの視点から<b>3つ</b>を選ぶ</li><li>「何を・なぜ」を一文で話す</li></ul>
+<p class="hint-t">守ること</p><ul><li>手は動かさない（言葉だけ）</li><li>良し悪しではなく、理由を話す</li></ul></div>
+</div>
+<aside>素材のロゴ(Before)です。使用前に制作者の同意と名前の非表示を確認すること。</aside>
+</section>
+<section id="p3b" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>ミニ演習の進め方（25分）</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd">
+<div class="rows">
+<div class="row"><p class="time pill pink">0〜5分</p><h3>観察する</h3><p class="desc">Before の気になる点を書き出し、3つに絞る</p></div>
+<div class="row"><p class="time pill pink">5〜20分</p><h3>順に話す</h3><p class="desc">「◯◯を△△にしたい。なぜなら□□」を一文ずつ</p></div>
+<div class="row"><p class="time pill blue">20〜25分</p><h3>After と並べて確かめる</h3><p class="desc">実際の修正と自分の3つを見比べ、気づいたことを話す</p></div>
+</div>
+<div class="next">
+<p class="pill pink">SELF CHECK</p>
+<ul><li>文字は一目で読めるか</li><li>最初に見る場所が決まっているか</li><li>モチーフが下地に埋もれていないか</li></ul>
+</div>
+</div>
+<aside>発話は一文で。デザインの良し悪しではなく、何を・なぜ変えるかを共有する場であることを伝えます。After は最後の5分で初めて見せます。</aside>
+</section>
+<section id="task" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>課題（2回目）：「ツン or デレ 黒猫彼女」を直してくる</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd quiz">
+<div class="col" style="width:1120px">
+<p class="pill gray">BEFORE（配布素材）</p>
+<div class="host" style="width:958px;height:534px"><img src="assets/homework_2.png" alt="ツンorデレ Before" style="width:958px;height:534px"></div>
+<p class="caption">この素材のレイヤーを使って調整します。</p>
+</div>
+<div class="card q practice">
+<p class="pill pink">課題</p>
+<p class="big">1点を、じっくり直す</p>
+<p class="hint-t">やること</p>
+<ul><li>改善点を探し、優先順位をつける</li><li>6つの視点から<b>3つ</b>を選んで修正する</li><li>直した後に、見直して確かめる</li></ul>
+<p class="hint-t">守ること</p>
+<ul><li>モチーフとテーマは変えない</li></ul>
+</div>
+</div>
+<aside>使用前に制作者の同意と名前の非表示を確認すること。次回（4/13）は、お互いの課題を見て「なぜ・どこを直したか、どれだけ効いたか」を話し合います。</aside>
+</section>
+<section id="task2" data-transition="fade">
+<div class="hd"><img src="assets/10ANTZ_logo.jpg" alt="10ANTZ"><h2>課題：作業時間・提出物・期限</h2><p class="sub">ロゴ品質チェック勉強会 #3</p></div>
+<div class="bd">
+<div class="cards3">
+<div class="card"><div class="ch"><p class="num">1</p><h3>作業時間</h3></div><p class="desc">6時間以上を目安に。観察1時間・修正4時間・見直しとまとめ1時間</p></div>
+<div class="card"><div class="ch"><p class="num">2</p><h3>提出物</h3></div><p class="desc">修正ロゴ1点（PNG、Before と同じサイズ）と、6つの視点から選んだ3つの「何を・なぜ」を一文ずつ</p></div>
+<div class="card"><div class="ch"><p class="num">3</p><h3>期限・場所</h3></div><p class="desc">【　】（第4回の2営業日前を想定）。共有フォルダへ提出</p></div>
+</div>
+<div class="next">
+<p class="pill pink">6時間以上かける理由</p>
+<ul><li>最初の案で止めず、直しを重ねることで6つの視点が身につく</li><li>「見つける → 優先順位を決める → 直す → 確かめる」の時間が必要</li><li>第4回（4/13）の課題討論で「何を・なぜ・どれだけ効いたか」を具体的に話すため</li></ul>
+</div>
+</div>
+<aside>提出場所は共有フォルダ（Google ドライブ）です。URL と権限は開催前に確認して案内します。次回（4/13）は、課題を見せ合って話し合います。</aside>
+</section>
+
